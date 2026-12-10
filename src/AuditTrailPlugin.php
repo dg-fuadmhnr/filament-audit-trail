@@ -21,7 +21,18 @@ class AuditTrailPlugin extends ActivityLogPlugin
             ->navigationGroup($this->getNavigationGroup() ?? config('filament-audit-trail.navigation.group', 'Access Control'));
 
         config()->set('filament-activity-log.resource.class', ActivityLogResource::class);
+        config()->set('filament-activity-log.pages.user_activities.enabled', false);
 
-        parent::register($panel);
+        $panel->resources([
+            ActivityLogResource::class,
+        ]);
+    }
+
+    /**
+     * @return array<class-string>
+     */
+    public function getWidgets(): array
+    {
+        return [];
     }
 }

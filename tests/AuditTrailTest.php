@@ -5,10 +5,11 @@ use DgFuadmhnr\FilamentAuditTrail\Support\SetActivityContextTap;
 use Illuminate\Http\Request;
 use Spatie\Activitylog\Models\Activity;
 
-it('configures the AuditTrailPlugin id and defaults', function () {
+it('configures the AuditTrailPlugin id and disables dashboard widgets', function () {
     $plugin = AuditTrailPlugin::make();
 
-    expect($plugin->getId())->toBe('filament-activity-log');
+    expect($plugin->getId())->toBe('filament-activity-log')
+        ->and($plugin->getWidgets())->toBe([]);
 });
 
 it('captures ip_address and user_agent in activity properties', function () {
