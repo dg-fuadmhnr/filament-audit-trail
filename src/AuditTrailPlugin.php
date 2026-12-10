@@ -13,11 +13,6 @@ class AuditTrailPlugin extends ActivityLogPlugin
         return app(static::class);
     }
 
-    public function getId(): string
-    {
-        return 'filament-audit-trail';
-    }
-
     public function register(Panel $panel): void
     {
         $this
@@ -25,8 +20,8 @@ class AuditTrailPlugin extends ActivityLogPlugin
             ->pluralLabel($this->getPluralLabel() ?? config('filament-audit-trail.navigation.plural_label', 'Audit Trails'))
             ->navigationGroup($this->getNavigationGroup() ?? config('filament-audit-trail.navigation.group', 'Access Control'));
 
-        $panel->resources([
-            ActivityLogResource::class,
-        ]);
+        config()->set('filament-activity-log.resource.class', ActivityLogResource::class);
+
+        parent::register($panel);
     }
 }

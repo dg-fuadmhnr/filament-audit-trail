@@ -8,7 +8,7 @@ use Spatie\Activitylog\Models\Activity;
 it('configures the AuditTrailPlugin id and defaults', function () {
     $plugin = AuditTrailPlugin::make();
 
-    expect($plugin->getId())->toBe('filament-audit-trail');
+    expect($plugin->getId())->toBe('filament-activity-log');
 });
 
 it('captures ip_address and user_agent in activity properties', function () {
