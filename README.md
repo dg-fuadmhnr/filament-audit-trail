@@ -52,9 +52,14 @@ php artisan audit-trail:install
 
 ---
 
-## Logging Models with IP & User-Agent Context
+## What Gets Logged Automatically
 
-Use the `LogsAuditTrail` trait on any Eloquent model:
+- **All `dg-fuadmhnr/bilingual-*` CMS models** (`Category`, `Post`, `Page`) automatically log `created`, `updated`, and `deleted` events (including `attributes`, `old`, `ip_address`, and `user_agent`) whenever `filament-audit-trail` is installed.
+- **Authentication events** (`Login`, `Logout`, `Failed`) are logged automatically with `ip_address` and `user_agent` (configurable via `log_auth_events` in `config/filament-audit-trail.php`).
+
+## Logging Additional Custom Models
+
+Use the `LogsAuditTrail` trait on any other Eloquent model (such as `App\Models\User`):
 
 ```php
 use DgFuadmhnr\FilamentAuditTrail\Concerns\LogsAuditTrail;

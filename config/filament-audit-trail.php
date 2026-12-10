@@ -9,4 +9,6 @@ return [
     ],
 
     'capture_context' => true,
+
+    'log_auth_events' => true,
 ];

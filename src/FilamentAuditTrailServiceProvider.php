@@ -2,6 +2,11 @@
 
 namespace DgFuadmhnr\FilamentAuditTrail;
 
+use DgFuadmhnr\FilamentAuditTrail\Listeners\LogAuthenticationActivity;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
+use Illuminate\Support\Facades\Event;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -30,5 +35,16 @@ class FilamentAuditTrailServiceProvider extends PackageServiceProvider
                     })
                     ->askToStarRepoOnGitHub('dg-fuadmhnr/filament-audit-trail');
             });
+    }
+
+    public function packageBooted(): void
+    {
+        if (! config('filament-audit-trail.log_auth_events', true)) {
+            return;
+        }
+
+        Event::listen(Login::class, [LogAuthenticationActivity::class, 'handleLogin']);
+        Event::listen(Logout::class, [LogAuthenticationActivity::class, 'handleLogout']);
+        Event::listen(Failed::class, [LogAuthenticationActivity::class, 'handleFailed']);
     }
 }
